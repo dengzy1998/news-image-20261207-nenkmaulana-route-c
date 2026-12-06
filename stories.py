@@ -1,7 +1,11 @@
 # news-image-20261207, route C — map-led edition.
 # LEGIBILITY REWORK (round 1), 2026-12-07 ~02:45 CST (18:45 UTC 6 Dec).
-# 25 stories: 13 big illustrated cards (hero + 12) + 12 one-liners
-# (5 weakest/duplicative one-liners dropped: #17, #18, #24, #27, #29).
+# M8 REFRESH (round 2), 2026-12-07 ~06:15 CST (22:15 UTC 6 Dec):
+# Gambia #10 vote->result, derby into #16, chess G10 replaces #19,
+# NFL finals replace #25; timeline +2, numbers strip +Barrow 39.3%.
+# 25 stories: 13 big illustrated cards (hero + 12) + 12 one-liners.
+# Counts now: OFFICIAL 2, REPORTED 17, CLAIM 6; regions 7; topics 10
+# (Disaster + Justice left with #19/#25 — see stories.md).
 # Every story verified live on 2026-12-07 via web search; see stories.md
 # for the per-story source + date ledger and the dropped-story list.
 # Date rule: the competition is about Monday 7 Dec 2026. Built at
@@ -111,11 +115,11 @@ STORIES = [
     ),
     dict(
         id=10, kind="big",
-        headline="GAMBIA'S ELECTION DAY",
-        body="Gambia voted for president; Barrow seeks a third term.",
-        why="A test of West Africa's democratic run.",
+        headline="BARROW WINS THIRD TERM",
+        body="Barrow won 39.3%, beating Darboe's 34.5%.",
+        why="Third term sealed by 37,552 votes.",
         region="Africa", topic="Politics",
-        label="REPORTED", source="Dec 7 headlines, 7 Dec",
+        label="OFFICIAL", source="IEC / Reuters, 6 Dec",
         icon="ballot",
     ),
     dict(
@@ -166,18 +170,22 @@ STORIES = [
     dict(
         id=16, kind="one-liner",
         headline="FOOTBALL",
-        body="Chelsea 3-0 Liverpool; Man Utd 3-1 Coventry",
+        body="Spurs 1-1 Arsenal; Chelsea 3-0 Liverpool",
         why="", region="Europe", topic="Sport",
         label="REPORTED", source="EPL",
     ),
     # #17 CANADA (CONCACAF title) and #18 INDIA U19 dropped in the
     # legibility rework: minor sport results, weakest one-liners.
+    # M8 REFRESH (2026-12-07 ~06:15 CST): #19 SHARK ATTACK dropped for
+    # chess Game 10 (Gukesh-Sindarov drawn 43 moves, Sindarov leads 6-4;
+    # Lichess, 6 Dec) — a named M8 pending item, bigger than a
+    # single-source shark report. Disaster topic leaves the page.
     dict(
         id=19, kind="one-liner",
-        headline="SHARK ATTACK",
-        body="Surfer killed off SE Australia",
-        why="", region="Oceania", topic="Disaster",
-        label="REPORTED", source="Police",
+        headline="CHESS G10",
+        body="Gukesh-Sindarov draw; Sindarov leads 6-4",
+        why="", region="Europe", topic="Sport",
+        label="REPORTED", source="Lichess",
     ),
     dict(
         id=20, kind="one-liner",
@@ -209,12 +217,18 @@ STORIES = [
     ),
     # #24 INDIA-PAKISTAN dropped in the legibility rework: thin
     # single-sourced blame item, duplicative of #23 diplomacy.
+    # M8 REFRESH: #25 MANGIONE dropped for NFL Week 13 early finals
+    # (49ers 33-23 Giants; Bears 27-9 Jaguars; also Lions 20-12,
+    # Browns 27-10, Packers 33-20, Titans 27-20, Bucs 20-12;
+    # Democrat & Chronicle / Sportradar, 6 Dec). Justice topic leaves
+    # the page. Late games (Eagles-Cardinals etc.) + SNF/MNF were
+    # still unplayed at refresh time — NOT on the page, no placeholder.
     dict(
         id=25, kind="one-liner",
-        headline="MANGIONE",
-        body="Seeks maximum 25-year sentence",
-        why="", region="North America", topic="Justice",
-        label="REPORTED", source="Court filing",
+        headline="NFL WEEK 13",
+        body="49ers 33-23 Giants; Bears 27-9 Jaguars",
+        why="", region="North America", topic="Sport",
+        label="REPORTED", source="NFL",
     ),
     dict(
         id=26, kind="one-liner",
@@ -264,11 +278,13 @@ MAP_PINS = {
 # Single-line entries: "HH:MM event" (the build-time entry was dropped
 # in the legibility rework — the footer already carries build time).
 TIMELINE = [
-    "08:53 Barrick halts mine",
-    "14:27 City verdict out",
-    "14:30 Verstappen wins",
-    "14:55 Hamas chief killed",
+    "08:53 Mine halted",
+    "14:27 City verdict",
+    "14:30 Verstappen win",
+    "14:55 Sobaih killed",
+    "17:08 Barrow wins",
     "18:01 Bitcoin $46,478",
+    "19:49 Chess draw",
 ]
 
 DATE_CHECK = [
@@ -283,6 +299,6 @@ FOOTER = [
     "UKMTO · IRGC · MI6 · The Hindu · Washington Post — full ledger: stories.md.",
     "OFFICIAL = government / court / UN statement, or confirmed by both sides. "
     "REPORTED = named news outlet. CLAIM = asserted, not independently verified.",
-    "MONDAY 7 DECEMBER 2026 — Built 7 Dec 2026, 02:45 CST (18:45 UTC 6 Dec). "
-    "Evening refresh: swap in Dec 7 daytime results before the final round.",
+    "MONDAY 7 DECEMBER 2026 — M8 refresh built 7 Dec, 06:15 CST (22:15 UTC 6 Dec): "
+    "Gambia result, derby, chess G10, NFL finals in; SNF/MNF still to play.",
 ]

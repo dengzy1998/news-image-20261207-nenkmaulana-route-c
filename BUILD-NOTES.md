@@ -1,5 +1,54 @@
 # BUILD-NOTES.md — news-image-20261207 route C (map-led edition)
 
+## v1 REJECTION — run_completes exit 1: ROOT CAUSE + FIX (2026-12-07 ~06:10 CST)
+- v1 submission 01a24cbb (commit de36718) ACCEPTED 03:01 CST, then
+  stage REJECTED: sole failing check `run_completes` — "the program
+  exited with code 1". 27 pass / 1 fail / 2 skip.
+- ROOT CAUSE: `main.py` read the image as `Path("./entry.png")` —
+  relative to the process working directory. The grader runs with
+  cwd `/` while the repo sits read-only at `/bot`, so `./entry.png`
+  names `/entry.png`, which does not exist → `die()` → exit 1.
+  The grader's own fix text prescribes exactly this diagnosis
+  ("open your repository's files … by your program's own location").
+- REPRODUCED locally before fixing: git-archive copy, `chmod -R a-w`,
+  run from cwd `/` with `python3 -P -s`, `MAKEFUN_OUTPUT_DIR` set —
+  exit 1, stderr "entrypoint: cannot read entry.png — render it
+  first with python3 render.py". Output dir stayed empty.
+- FIX: `SOURCE = Path(__file__).resolve().parent / "entry.png"`;
+  after `shutil.copyfile`, explicit `os.chmod(TARGET, 0o644)` so the
+  grader (which reads /output as another user) can read the copy
+  under any umask. No other sandbox hazard in main.py: stdlib only,
+  no repo-module imports, no writes outside $MAKEFUN_OUTPUT_DIR,
+  no attempt to remove/chmod /output itself, no temp files.
+- VERIFIED after fixing, same grader simulation: exit 0, output
+  byte-identical to the repo entry.png (sha256 4ac5a66d… for v1's
+  image), mode 0644. Re-verified again on the v2 image below.
+
+## M8 REFRESH (round 2) — 2026-12-07 ~06:15–06:40 CST
+- Swaps (all verified live this run; see stories.md top note):
+  #10 Gambia vote → Barrow third-term RESULT (IEC/Reuters);
+  #16 derby in (Spurs 1-1 Arsenal, Kudus 37', Gabriel 74');
+  #19 shark → chess Game 10 draw (Sindarov leads 6-4);
+  #25 Mangione → NFL Week 13 early finals (49ers/Bears).
+  Timeline 5 → 7 entries; numbers strip + BARROW 39.3%.
+- FIT gate caught 3 violations on the first v2 render (numbers strip
+  2 lines; card 10 body 3 lines; one-liner 19 515px > 488px) — all
+  fixed by trimming (strip items shortened, card 10 body to 40 chars,
+  headline "CHESS G10"). A second visual defect the FIT gate does
+  NOT catch: the 7-entry timeline captions collided at 162px spacing
+  (first render: "08:53 Barrick halts min4:27 City verdict out" and
+  "18:01 Bitcoin $46,47819:49 Chess Game 10 drawn" merged) — all 7
+  captions shortened; 2x crop re-inspected, all separated.
+- New output: `entry.png` 1024x1024 PNG, **227,469 bytes**,
+  sha256 `f7063eb382a2ddb71cbda48a615d369900d11688cf93979ae079c068b33016a0`.
+- Determinism: two consecutive `python3 render.py` runs byte-identical
+  (cmp). Grader simulation on the v2 image: exit 0, byte-identical
+  output, mode 0644.
+- 300px check (re-run): PASS on the v1 bar — masthead + date, hero
+  headline, all 12 card headlines, numbers strip readable; map pins
+  visible; no overlaps. Card bodies remain small-print at 300px
+  (same as v1, not part of the bar).
+
 ## LEGIBILITY REWORK (round 1) — 2026-12-07 ~02:45 CST (18:45 UTC 6 Dec)
 Why: S3 champion C passed M4 vs the Dec 6 winner (4-0, mean 0.875) and
 vs kit starter (2-0, mean 1.00), but the judge repeatedly flagged C's

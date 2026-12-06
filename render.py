@@ -369,9 +369,9 @@ def draw_map(draw):
 
 
 def draw_numbers(draw):
-    text = ("5 TANKERS ABLAZE · 72 KILLED · 8 HOSTAGES KILLED · "
+    text = ("5 TANKERS · 72 KILLED · 8 HOSTAGES · "
             "958 PAGES · 114 BREACHES · 120 ARRESTS · "
-            "$46,478 BTC · $91.63 BRENT")
+            "$46,478 BTC · $91.63 BRENT · BARROW 39.3%")
     require("numbers strip", text, SANS_B, 13, CONTENT_W, max_lines=1)
     y = 344
     draw.line([(MARGIN, 338), (W - MARGIN, 338)], fill=GOLD, width=1)
