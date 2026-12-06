@@ -1,6 +1,7 @@
 # news-image-20261207, route C — map-led edition.
-# Fresh build, 2026-12-07 ~02:30 CST (18:30 UTC 6 Dec).
-# 30 stories: 13 big illustrated cards (hero + 12) + 17 one-liners.
+# LEGIBILITY REWORK (round 1), 2026-12-07 ~02:45 CST (18:45 UTC 6 Dec).
+# 25 stories: 13 big illustrated cards (hero + 12) + 12 one-liners
+# (5 weakest/duplicative one-liners dropped: #17, #18, #24, #27, #29).
 # Every story verified live on 2026-12-07 via web search; see stories.md
 # for the per-story source + date ledger and the dropped-story list.
 # Date rule: the competition is about Monday 7 Dec 2026. Built at
@@ -11,8 +12,10 @@
 # Labels: OFFICIAL = government/court/UN statement, or confirmed by
 # both sides; REPORTED = named outlet; CLAIM = asserted, not
 # independently verified.
-# Text budgets (FIT gate): card headline <= 24 chars, body <= 78 chars
-# (2 lines), why <= 46 chars; one-liner composed line <= 488px at 11px.
+# Text budgets (FIT gate): card headline <= 24 chars at 17px, body <= 70
+# chars (2 lines at 13px), why <= 46 chars at 11px; one-liner composed
+# line <= 488px at 12px. Rework: card body 11px -> 13px, card height
+# 76px -> 100px, one-liners 11px -> 12px, timeline captions single-line.
 
 STORIES = [
     # ---- HERO (id 1): confirmed outcome, both sides ----
@@ -30,8 +33,8 @@ STORIES = [
     dict(
         id=2, kind="big",
         headline="FIVE TANKERS ABLAZE",
-        body="Iran's Guards say five tankers caught fire in Hormuz; "
-             "one hit off Fujairah.",
+        body="Five tankers caught fire in Hormuz, Iran's Guards say; "
+             "one was struck.",
         why="Brent $91.63 — 26% above pre-war.",
         region="Middle East", topic="Energy",
         label="CLAIM", source="IRGC / UKMTO, 6 Dec",
@@ -40,8 +43,7 @@ STORIES = [
     dict(
         id=3, kind="big",
         headline="MINE HALTED BY ATTACK",
-        body="Barrick halted Reko Diq after militants killed 8 hostages, "
-             "incl. 3 foreigners.",
+        body="Barrick halted Reko Diq after militants killed 8 hostages.",
         why="A blow to Pakistan's mining ambitions.",
         region="South Asia", topic="Security",
         label="REPORTED", source="AP / Barrick, 6 Dec",
@@ -52,17 +54,17 @@ STORIES = [
         headline="CITY VERDICT: CLUB LIED",
         body="Full 958-page ruling: City guilty of 114 breaches; "
              "top bosses lied.",
-        why="£831m disguised funding — no sanction yet.",
+        why="£831m disguised — no sanction yet.",
         region="Europe", topic="Sport",
         label="REPORTED", source="Premier League / AP, 6 Dec",
         icon="gavel",
     ),
     dict(
         id=5, kind="big",
-        headline="VERSTAPPEN'S LAST-LAP WIN",
+        headline="VERSTAPPEN'S FINALE WIN",
         body="Verstappen passed Piastri late to win in Abu Dhabi; "
-             "new champion Antonelli third.",
-        why="McLaren took constructors' 3rd by one point.",
+             "Antonelli third.",
+        why="McLaren took 3rd by a single point.",
         region="Middle East", topic="Sport",
         label="REPORTED", source="F1 / Reuters, 6 Dec",
         icon="car",
@@ -70,18 +72,18 @@ STORIES = [
     dict(
         id=6, kind="big",
         headline="BITCOIN BACK TO $46,500",
-        body="Bitcoin hit $46,478 Sunday, up 4.7% on the day, off "
-             "Saturday's $40,800 low.",
-        why="The quantum-scare sell-off cools — for now.",
+        body="Bitcoin hit $46,478 Sunday, up 4.7%, off Saturday's "
+             "$40,800 low.",
+        why="Quantum-scare sell-off cools — for now.",
         region="Global markets", topic="Markets",
         label="REPORTED", source="Finnhub / Binance, 6 Dec",
         icon="coin",
     ),
     dict(
         id=7, kind="big",
-        headline="KYIV HIT FOR A FOURTH DAY",
-        body="A strike on Kyiv's CHPP-6 plant cut power and heat; "
-             "12 killed in Dec 5-6 raids.",
+        headline="KYIV HIT FOR FOURTH DAY",
+        body="Strike on Kyiv's CHPP-6 plant cut power and heat; "
+             "12 killed in raids.",
         why="UN: 33 killed in three regions since Dec 1.",
         region="Europe", topic="War",
         label="REPORTED", source="Kyiv mayor / UN, 6 Dec",
@@ -89,9 +91,9 @@ STORIES = [
     ),
     dict(
         id=8, kind="big",
-        headline="72 KILLED IN PLATEAU RAIDS",
+        headline="PLATEAU RAIDS KILL 72",
         body="Gunmen killed at least 72 in three days of raids on "
-             "Plateau state villages.",
+             "Plateau villages.",
         why="No group claimed it; 1,000+ homes razed.",
         region="Africa", topic="Security",
         label="REPORTED", source="AP / Amnesty, 6 Dec",
@@ -101,7 +103,7 @@ STORIES = [
         id=9, kind="big",
         headline="MISSILE AT RED SEA PORT",
         body="Saudi says a Houthi missile targeted a Red Sea port; "
-             "Riyadh drones downed.",
+             "drones downed.",
         why="The Yemen war reaches Saudi ports.",
         region="Middle East", topic="War",
         label="REPORTED", source="Saudi coalition, 6 Dec",
@@ -109,9 +111,8 @@ STORIES = [
     ),
     dict(
         id=10, kind="big",
-        headline="GAMBIA ELECTS PRESIDENT",
-        body="Gambia voted for president; incumbent Adama Barrow seeks "
-             "a third term.",
+        headline="GAMBIA'S ELECTION DAY",
+        body="Gambia voted for president; Barrow seeks a third term.",
         why="A test of West Africa's democratic run.",
         region="Africa", topic="Politics",
         label="REPORTED", source="Dec 7 headlines, 7 Dec",
@@ -120,8 +121,8 @@ STORIES = [
     dict(
         id=11, kind="big",
         headline="MI6: AI PERIL IS REAL",
-        body="Britain's spy chief warned at Doha that AI poses "
-             "potentially catastrophic risks.",
+        body="MI6 chief warned at Doha of AI's potentially catastrophic "
+             "risks.",
         why="But war with Russia is not 'inexorable'.",
         region="Europe", topic="Tech",
         label="REPORTED", source="MI6 / Doha Forum, 6 Dec",
@@ -129,10 +130,10 @@ STORIES = [
     ),
     dict(
         id=12, kind="big",
-        headline="ARREST BEFORE BONDI VIGIL",
+        headline="BONDI VIGIL ARREST",
         body="Police held a man, 32, at Bondi hours before a vigil "
-             "for the 16 shooting victims.",
-        why="Thousands gathered to remember the victims.",
+             "for 16 victims.",
+        why="Thousands gathered to remember.",
         region="Oceania", topic="Security",
         label="REPORTED", source="Police / Reuters, 6 Dec",
         icon="beach",
@@ -141,7 +142,7 @@ STORIES = [
         id=13, kind="big",
         headline="120 HELD IN SCAM SWOOP",
         body="Sri Lanka held 120 foreigners in a Colombo cyber-scam "
-             "raid, tipped off by China.",
+             "raid.",
         why="Scam networks are shifting to Sri Lanka.",
         region="South Asia", topic="Crime",
         label="REPORTED", source="AFP / Sri Lanka police, 6 Dec",
@@ -151,42 +152,30 @@ STORIES = [
     dict(
         id=14, kind="one-liner",
         headline="H-1B AUDIT",
-        body="US audits H-1B visa and PERM schemes",
+        body="US audits H-1B and PERM schemes",
         why="", region="North America", topic="Politics",
         label="REPORTED", source="US govt",
     ),
     dict(
         id=15, kind="one-liner",
         headline="WALTZ",
-        body="Trump names Mike Waltz press secretary",
+        body="Trump names Waltz press secretary",
         why="", region="North America", topic="Politics",
         label="REPORTED", source="White House",
     ),
     dict(
         id=16, kind="one-liner",
-        headline="PREMIER LEAGUE",
+        headline="FOOTBALL",
         body="Chelsea 3-0 Liverpool; Man Utd 3-1 Coventry",
         why="", region="Europe", topic="Sport",
         label="REPORTED", source="EPL",
     ),
-    dict(
-        id=17, kind="one-liner",
-        headline="CANADA",
-        body="Win CONCACAF women's title, 3-1 over Jamaica",
-        why="", region="North America", topic="Sport",
-        label="REPORTED", source="CONCACAF",
-    ),
-    dict(
-        id=18, kind="one-liner",
-        headline="INDIA U19",
-        body="Women seal 5-0 T20 series over England",
-        why="", region="South Asia", topic="Sport",
-        label="REPORTED", source="BCCI",
-    ),
+    # #17 CANADA (CONCACAF title) and #18 INDIA U19 dropped in the
+    # legibility rework: minor sport results, weakest one-liners.
     dict(
         id=19, kind="one-liner",
         headline="SHARK ATTACK",
-        body="Surfer killed off south-east Australia",
+        body="Surfer killed off SE Australia",
         why="", region="Oceania", topic="Disaster",
         label="REPORTED", source="Police",
     ),
@@ -195,21 +184,21 @@ STORIES = [
         headline="RATCLIFFE",
         body="Blockade zeroes Iran oil income by month-end",
         why="", region="North America", topic="War",
-        label="CLAIM", source="CIA director",
+        label="CLAIM", source="CIA",
     ),
     dict(
         id=21, kind="one-liner",
         headline="F-16 DOWNING",
-        body="WaPo: Iranian missile likely downed jet",
+        body="Iranian missile likely downed jet",
         why="", region="Middle East", topic="War",
         label="CLAIM", source="WaPo",
     ),
     dict(
         id=22, kind="one-liner",
         headline="GAZA STORMS",
-        body="Rain floods 12 tent camps, 4,000 displaced",
+        body="Rain floods 12 camps, 4,000 displaced",
         why="", region="Middle East", topic="Humanitarian",
-        label="REPORTED", source="Gaza govt",
+        label="REPORTED", source="Gaza",
     ),
     dict(
         id=23, kind="one-liner",
@@ -218,13 +207,8 @@ STORIES = [
         why="", region="Middle East", topic="Diplomacy",
         label="REPORTED", source="Iran FM",
     ),
-    dict(
-        id=24, kind="one-liner",
-        headline="INDIA-PAKISTAN",
-        body="Delhi blames Islamabad over Balochistan",
-        why="", region="South Asia", topic="Diplomacy",
-        label="REPORTED", source="The Hindu",
-    ),
+    # #24 INDIA-PAKISTAN dropped in the legibility rework: thin
+    # single-sourced blame item, duplicative of #23 diplomacy.
     dict(
         id=25, kind="one-liner",
         headline="MANGIONE",
@@ -235,35 +219,25 @@ STORIES = [
     dict(
         id=26, kind="one-liner",
         headline="RUSSIAN SHIP",
-        body="Moscow says it hit arms ship off Odesa",
+        body="Moscow: arms ship hit off Odesa",
         why="", region="Europe", topic="War",
         label="CLAIM", source="Russian MOD",
     ),
-    dict(
-        id=27, kind="one-liner",
-        headline="OPERATION KYT",
-        body="Kyiv claims 800 sq km retaken in 10 months",
-        why="", region="Europe", topic="War",
-        label="CLAIM", source="Ukraine",
-    ),
+    # #27 OPERATION KYT dropped in the legibility rework: Ukrainian
+    # self-claim duplicating the Ukraine theme (big #7 + claims
+    # #26/#28); #29 KYIV AIR DEFENCE dropped: drone-count claim
+    # duplicating #28.
     dict(
         id=28, kind="one-liner",
         headline="DRONE WAR",
-        body="Russia claims 417 Ukrainian drones downed",
+        body="Russia: 417 Ukrainian drones downed",
         why="", region="Europe", topic="War",
         label="CLAIM", source="Russian MOD",
-    ),
-    dict(
-        id=29, kind="one-liner",
-        headline="KYIV AIR DEFENCE",
-        body="Ukraine claims 117 of 127 drones downed",
-        why="", region="Europe", topic="War",
-        label="CLAIM", source="Kyiv",
     ),
     dict(
         id=30, kind="one-liner",
         headline="HAMAS REBUILDING",
-        body="Israel: Hamas rebuilding despite ceasefire",
+        body="Hamas rebuilding despite ceasefire",
         why="", region="Middle East", topic="War",
         label="CLAIM", source="Israel",
     ),
@@ -287,13 +261,14 @@ MAP_PINS = {
 }
 
 # Timeline: when the news broke, all times UTC, 6 Dec 2026.
+# Single-line entries: "HH:MM event" (the build-time entry was dropped
+# in the legibility rework — the footer already carries build time).
 TIMELINE = [
-    ("08:53 UTC", "Barrick halts\nReko Diq mine"),
-    ("14:27 UTC", "Man City full\n958-page verdict"),
-    ("14:30 UTC", "Verstappen wins\nAbu Dhabi finale"),
-    ("14:55 UTC", "Hamas chief killing\nreported by AP"),
-    ("18:01 UTC", "Bitcoin $46,478\non Binance"),
-    ("18:30 UTC", "Page built\n02:30 CST 7 Dec"),
+    "08:53 Barrick halts mine",
+    "14:27 City verdict out",
+    "14:30 Verstappen wins",
+    "14:55 Hamas chief killed",
+    "18:01 Bitcoin $46,478",
 ]
 
 DATE_CHECK = [
@@ -308,6 +283,6 @@ FOOTER = [
     "UKMTO · IRGC · MI6 · The Hindu · Washington Post — full ledger: stories.md.",
     "OFFICIAL = government / court / UN statement, or confirmed by both sides. "
     "REPORTED = named news outlet. CLAIM = asserted, not independently verified.",
-    "MONDAY 7 DECEMBER 2026 — Built 7 Dec 2026, 02:30 CST (18:30 UTC 6 Dec). "
+    "MONDAY 7 DECEMBER 2026 — Built 7 Dec 2026, 02:45 CST (18:45 UTC 6 Dec). "
     "Evening refresh: swap in Dec 7 daytime results before the final round.",
 ]

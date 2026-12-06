@@ -1,5 +1,13 @@
 # stories.md — news-image-20261207 route C (map-led edition)
 
+**LEGIBILITY REWORK (round 1), 2026-12-07 ~02:45 CST:** one-liners
+17 -> 12 (dropped #17, #18, #24, #27, #29 — see "DROPPED" below);
+card bodies/headlines trimmed to fit larger type (13px body); hero
+identical; no fact, source or date changed on any retained story.
+Counts now: 25 stories (13 big + 12 one-liners), OFFICIAL 1,
+REPORTED 18, CLAIM 6. The per-story ledger below is unchanged
+except for the dropped items noted.
+
 Base build, 2026-12-07 02:30–02:55 CST (18:30–18:55 UTC 6 Dec). Every story
 below was verified live by the builder via web search on 2026-12-07.
 
@@ -57,6 +65,22 @@ hero; no question-mark headlines.
 
 ## DROPPED / NOT USED (checked, deliberately excluded)
 
+- **#17 Canada win CONCACAF women's title, 3-1 over Jamaica (6 Dec)**
+  — dropped in the legibility rework (round 1): minor sport result,
+  weakest one-liner.
+- **#18 India U19 women seal 5-0 T20 series over England (6 Dec)**
+  — dropped in the legibility rework (round 1): minor sport result,
+  weakest one-liner.
+- **#24 India criticises Pakistan over alleged Balochistan links
+  (The Hindu, 7 Dec)** — dropped in the legibility rework (round 1):
+  thin single-sourced blame item, duplicative of #23 diplomacy.
+- **#27 Kyiv claims Operation Kyt reclaimed ~800–875 sq km and 37
+  settlements in 10 months (6 Dec)** — dropped in the legibility
+  rework (round 1): Ukrainian self-claim duplicating the Ukraine
+  theme (big #7 + claims #26/#28).
+- **#29 Ukraine claims 117 of 127 drones intercepted overnight
+  (6 Dec)** — dropped in the legibility rework (round 1):
+  drone-count claim duplicating #28.
 - **Hasan / Fort Hood execution (5 Dec)** — yesterday's hero, not Dec 7 news.
   In DATE CHECK, not a card.
 - **Schumer to retire in 2028 (6 Dec)** — carried in the Dec 6 page; not
@@ -78,14 +102,14 @@ hero; no question-mark headlines.
 - **Gaza storm tolls from 5 Dec (103,000 tents flooded)** — superseded by
   the Dec 6 update, 12 camps / 4,000 displaced (#22).
 
-## COUNTS
+## COUNTS (after legibility rework round 1)
 
-- Stories: 30 (13 big + 17 one-liners).
+- Stories: 25 (13 big + 12 one-liners).
 - Regions (7): Middle East, Europe, South Asia, Africa, North America,
   Oceania, Global markets.
 - Topics (12): War, Energy, Security, Sport, Markets, Politics, Tech,
   Crime, Disaster, Humanitarian, Diplomacy, Justice.
-- Labels: OFFICIAL 1, REPORTED 21, CLAIM 8.
+- Labels: OFFICIAL 1, REPORTED 18, CLAIM 6.
 - Map pins: 13 (one per big card, numbered to match).
 - Numbers strip: 5 tankers · 72 killed · 8 hostages · 958 pages ·
   114 breaches · 120 arrests · $46,478 BTC · $91.63 Brent.

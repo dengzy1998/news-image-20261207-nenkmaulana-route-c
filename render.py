@@ -254,7 +254,7 @@ def draw_masthead(draw):
     sub = "THE DAY'S NEWS, IN ONE IMAGE"
     require("masthead sub", sub, SANS_B, 11, 400)
     draw.text((MARGIN, 52), sub, font=font(SANS_B, 11), fill=MUTED)
-    meta = "30 STORIES  ·  7 REGIONS  ·  13 ILLUSTRATED  ·  8 CLAIMS FLAGGED"
+    meta = "25 STORIES  ·  7 REGIONS  ·  13 ILLUSTRATED  ·  6 CLAIMS FLAGGED"
     mw = measure(meta, SANS_B, 11)
     draw.text((W - MARGIN - mw, 52), meta, font=font(SANS_B, 11), fill=MUTED)
     draw.line([(MARGIN, 68), (W - MARGIN, 68)], fill=RULE, width=2)
@@ -327,7 +327,7 @@ CONTINENTS = [
      (135, -15), (130, -13), (126, -14), (122, -17), (118, -20)],
 ]
 
-MAP_Y0, MAP_Y1 = 212, 362
+MAP_Y0, MAP_Y1 = 204, 332
 
 
 def project(lon, lat):
@@ -343,8 +343,8 @@ PIN_OFFSETS = {3: (18, -14), 4: (-18, -12), 5: (20, 16)}
 def draw_map(draw):
     y0 = 194
     heading = "WHERE IT HAPPENED — THE WORLD, NUMBERED  ·  SCHEMATIC, NOT TO SCALE"
-    require("map heading", heading, SANS_B, 12, CONTENT_W)
-    draw.text((MARGIN, y0), heading, font=font(SANS_B, 12), fill=INK)
+    require("map heading", heading, SANS_B, 13, CONTENT_W)
+    draw.text((MARGIN, y0), heading, font=font(SANS_B, 13), fill=INK)
     for poly in CONTINENTS:
         pts = [project(lon, lat) for lon, lat in poly]
         draw.polygon(pts, fill=LAND, outline=LAND_LINE)
@@ -355,8 +355,8 @@ def draw_map(draw):
     ]
     for text, (lon, lat) in labels:
         x, y = project(lon, lat)
-        require(f"map label {text}", text, SANS_B, 9, 120)
-        draw.text((x, y), text, font=font(SANS_B, 9), fill=MUTED)
+        require(f"map label {text}", text, SANS_B, 10, 120)
+        draw.text((x, y), text, font=font(SANS_B, 10), fill=MUTED)
     for num in sorted(MAP_PINS):
         lon, lat = MAP_PINS[num]
         tx, ty = project(lon, lat)
@@ -369,15 +369,15 @@ def draw_map(draw):
 
 
 def draw_numbers(draw):
-    text = ("5 TANKERS ABLAZE  ·  72 KILLED  ·  8 HOSTAGES KILLED  ·  "
-            "958 PAGES  ·  114 BREACHES  ·  120 ARRESTS  ·  "
-            "$46,478 BTC  ·  $91.63 BRENT")
-    require("numbers strip", text, SANS_B, 12, CONTENT_W, max_lines=1)
-    y = 374
-    draw.line([(MARGIN, 368), (W - MARGIN, 368)], fill=GOLD, width=1)
-    tw = measure(text, SANS_B, 12)
-    draw.text(((W - tw) / 2, y), text, font=font(SANS_B, 12), fill=INK)
-    draw.line([(MARGIN, 392), (W - MARGIN, 392)], fill=GOLD, width=1)
+    text = ("5 TANKERS ABLAZE · 72 KILLED · 8 HOSTAGES KILLED · "
+            "958 PAGES · 114 BREACHES · 120 ARRESTS · "
+            "$46,478 BTC · $91.63 BRENT")
+    require("numbers strip", text, SANS_B, 13, CONTENT_W, max_lines=1)
+    y = 344
+    draw.line([(MARGIN, 338), (W - MARGIN, 338)], fill=GOLD, width=1)
+    tw = measure(text, SANS_B, 13)
+    draw.text(((W - tw) / 2, y), text, font=font(SANS_B, 13), fill=INK)
+    draw.line([(MARGIN, 362), (W - MARGIN, 362)], fill=GOLD, width=1)
 
 
 def draw_big_card(draw, story, x0, y0, w, h):
@@ -388,35 +388,35 @@ def draw_big_card(draw, story, x0, y0, w, h):
     ix1 = x0 + 62
     draw.rectangle([x0, y0 + 4, ix1, y0 + h], fill=(240, 236, 224))
     draw.line([(ix1, y0 + 4), (ix1, y0 + h)], fill=CARD_LINE, width=1)
-    draw_icon(draw, story["icon"], x0 + 33, y0 + 44)
+    draw_icon(draw, story["icon"], x0 + 33, y0 + 42)
     draw_pin(draw, x0 + 12, y0 + 14, story["id"], r=10)
     tx = x0 + 70
     text_w = w - 70 - 8
     region = story["region"].upper()
-    require(f"card {story['id']} region", region, SANS_B, 9, 130)
-    draw.text((tx, y0 + 6), region, font=font(SANS_B, 9), fill=MUTED)
-    chip(draw, x0 + w - 8, y0 + 6, story["label"], LABEL_BG[story["label"]],
+    require(f"card {story['id']} region", region, SANS_B, 10, 130)
+    draw.text((tx, y0 + 7), region, font=font(SANS_B, 10), fill=MUTED)
+    chip(draw, x0 + w - 8, y0 + 7, story["label"], LABEL_BG[story["label"]],
          size=9)
     hlines = require(f"card {story['id']} headline", story["headline"],
-                     SERIF_B, 16, text_w, max_lines=1)
-    draw_wrapped(draw, hlines, tx, y0 + 19, SERIF_B, 16, INK, 19)
+                     SERIF_B, 17, text_w, max_lines=1)
+    draw_wrapped(draw, hlines, tx, y0 + 22, SERIF_B, 17, INK, 20)
     blines = require(f"card {story['id']} body", story["body"],
-                     SANS, 11, text_w, max_lines=2)
-    y = draw_wrapped(draw, blines, tx, y0 + 36, SANS, 11, (51, 51, 51), 11)
+                     SANS, 13, text_w, max_lines=2)
+    y = draw_wrapped(draw, blines, tx, y0 + 43, SANS, 13, (51, 51, 51), 15)
     why = "WHY: " + story["why"]
-    require(f"card {story['id']} why", why, SANS_I, 9, text_w, max_lines=1)
-    draw.text((tx, y0 + 59), why, font=font(SANS_I, 9), fill=(90, 30, 30))
+    require(f"card {story['id']} why", why, SANS_I, 11, text_w, max_lines=1)
+    draw.text((tx, y0 + 76), why, font=font(SANS_I, 11), fill=(90, 30, 30))
     src = story["source"]
-    require(f"card {story['id']} source", src, SANS, 8, text_w, max_lines=1)
-    draw.text((tx, y0 + 68), src, font=font(SANS, 8), fill=MUTED)
+    require(f"card {story['id']} source", src, SANS, 9, text_w, max_lines=1)
+    draw.text((tx, y0 + 89), src, font=font(SANS, 9), fill=MUTED)
 
 
 def draw_grid(draw):
     bigs = [s for s in STORIES if s["kind"] == "big" and s["id"] != 1]
     assert len(bigs) == 12, f"expected 12 grid cards, got {len(bigs)}"
-    cw, ch = 322, 76
-    gap_x, gap_y = 13, 6
-    y_start = 398
+    cw, ch = 322, 100
+    gap_x, gap_y = 13, 8
+    y_start = 368
     for i, story in enumerate(bigs):
         row, col = divmod(i, 3)
         x0 = MARGIN + col * (cw + gap_x)
@@ -425,74 +425,71 @@ def draw_grid(draw):
 
 
 def draw_one_liners(draw):
-    y0 = 728
+    y0 = 798
     heading = "ALSO TODAY"
     require("strip heading", heading, SANS_B, 13, 200)
     draw.text((MARGIN, y0), heading, font=font(SANS_B, 13), fill=INK)
     draw.line([(MARGIN + 110, y0 + 8), (W - MARGIN, y0 + 8)],
               fill=CARD_LINE, width=1)
     ones = [s for s in STORIES if s["kind"] == "one-liner"]
-    assert len(ones) == 17, f"expected 17 one-liners, got {len(ones)}"
+    assert len(ones) == 12, f"expected 12 one-liners, got {len(ones)}"
     col_w = 488
-    row_h = 11
+    row_h = 13
     for i, s in enumerate(ones):
-        col, row = divmod(i, 9)
+        col, row = divmod(i, 6)
         x = MARGIN + col * (col_w + 16)
         y = y0 + 18 + row * row_h
         lead = f"{s['headline']} — "
         rest = f"{s['body']} · {s['source']} · {s['label']}"
-        total = measure(lead, SANS_B, 11) + measure(rest, SANS, 11)
+        total = measure(lead, SANS_B, 12) + measure(rest, SANS, 12)
         if total > col_w:
             VIOLATIONS.append(
                 f"one-liner {s['id']}: {total:.0f}px > {col_w}px "
                 f"({lead + rest[:40]!r})"
             )
-        draw.text((x, y), lead, font=font(SANS_B, 11), fill=INK)
-        lx = x + measure(lead, SANS_B, 11)
-        draw.text((lx, y), rest, font=font(SANS, 11), fill=(51, 51, 51))
+        draw.text((x, y), lead, font=font(SANS_B, 12), fill=INK)
+        lx = x + measure(lead, SANS_B, 12)
+        draw.text((lx, y), rest, font=font(SANS, 12), fill=(51, 51, 51))
 
 
 def draw_timeline(draw):
-    y0 = 851
+    y0 = 896
     heading = "WHEN THE NEWS BROKE — 6 DECEMBER, TIMES UTC"
     require("timeline heading", heading, SANS_B, 12, 600)
     draw.text((MARGIN, y0), heading, font=font(SANS_B, 12), fill=INK)
-    line_y = y0 + 30
+    line_y = y0 + 22
     x_start, x_end = MARGIN + 10, W - MARGIN - 10
     draw.line([(x_start, line_y), (x_end, line_y)], fill=RULE, width=1)
     n = len(TIMELINE)
-    for i, (when, what) in enumerate(TIMELINE):
+    for i, what in enumerate(TIMELINE):
         cx = x_start + (x_end - x_start) * i / (n - 1)
         draw.ellipse([cx - 4, line_y - 4, cx + 4, line_y + 4], fill=RED)
-        tw = measure(when, SANS_B, 9)
-        tx = min(max(cx - tw / 2, MARGIN), W - MARGIN - tw)
-        draw.text((tx, y0 + 14), when, font=font(SANS_B, 9), fill=INK)
-        wlines = require(f"timeline {i}", what, SANS, 9, 150, max_lines=2)
+        wlines = require(f"timeline {i}", what, SANS, 10, 170, max_lines=1)
         ty = line_y + 8
         for j, ln in enumerate(wlines):
-            lw = measure(ln, SANS, 9)
+            lw = measure(ln, SANS, 10)
             lx = min(max(cx - lw / 2, MARGIN), W - MARGIN - lw)
-            draw.text((lx, ty + j * 11), ln, font=font(SANS, 9), fill=MUTED)
+            draw.text((lx, ty + j * 12), ln, font=font(SANS, 10), fill=MUTED)
 
 
 def draw_date_check(draw):
-    y0 = 915
+    y0 = 942
     heading = "DATE CHECK — DELIBERATELY LEFT OUT"
     require("datecheck heading", heading, SANS_B, 11, 500)
     draw.text((MARGIN, y0), heading, font=font(SANS_B, 11), fill=RED)
-    y = y0 + 16
+    y = y0 + 15
     for i, line in enumerate(DATE_CHECK):
         require(f"datecheck {i}", line, SANS, 10, CONTENT_W, max_lines=1)
-        draw.text((MARGIN, y + i * 13), line, font=font(SANS, 10), fill=MUTED)
+        draw.text((MARGIN, y + i * 12), line, font=font(SANS, 10), fill=MUTED)
 
 
 def draw_footer(draw):
-    y0 = 960
+    y0 = 984
     draw.line([(MARGIN, y0), (W - MARGIN, y0)], fill=RULE, width=1)
-    y = y0 + 7
+    y = y0 + 6
     for i, line in enumerate(FOOTER):
         require(f"footer {i}", line, SANS, 9, CONTENT_W, max_lines=1)
-        draw.text((MARGIN, y + i * 13), line, font=font(SANS, 9), fill=MUTED)
+        draw.text((MARGIN, y + i * 11), line, font=font(SANS, 9), fill=MUTED)
 
 
 def main():

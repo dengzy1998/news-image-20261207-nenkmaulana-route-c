@@ -17,11 +17,11 @@ defining the source labels.
   Gaza City strike — confirmed by both sides; six died in all.
 - **Also:** five tankers ablaze in the Strait of Hormuz, Barrick halting
   its Reko Diq mine after 8 hostages were killed, the full 958-page
-  Man City verdict, Verstappen's last-lap Abu Dhabi win, Bitcoin back
+  Man City verdict, Verstappen's finale win in Abu Dhabi, Bitcoin back
   to $46,500, Kyiv hit for a fourth day, 72 killed in Nigeria's Plateau
-  state — and 17 more stories in the one-liner strip.
+  state — and 12 more stories in the one-liner strip.
 
-30 stories, 7 regions, 13 illustrated cards, 8 claims flagged CLAIM
+25 stories, 7 regions, 13 illustrated cards, 6 claims flagged CLAIM
 (asserted, not independently verified). Every story is verified live
 and logged with source + date in [stories.md](stories.md).
 
